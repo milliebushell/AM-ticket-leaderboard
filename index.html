@@ -1,0 +1,302 @@
+
+<h2 class="sr-only">Account manager ticket registration leaderboard — PART100-Marsden excluded — showing team and guest code usage for Jo, Lise, Sonya, and Narinder</h2>
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+.lb-wrap { padding: 1.5rem 0; max-width: 680px; }
+.lb-header { display: flex; justify-content: space-between; align-items: flex-end; margin-bottom: 1.5rem; }
+.lb-title { font-size: 18px; font-weight: 500; color: var(--color-text-primary); }
+.lb-updated { font-size: 12px; color: var(--color-text-tertiary); }
+.tabs { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+.tab { padding: 6px 14px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); transition: all 0.15s; }
+.tab.active { background: var(--color-background-secondary); color: var(--color-text-primary); border-color: var(--color-border-primary); font-weight: 500; }
+.podium { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 10px; margin-bottom: 1.5rem; }
+.am-card { background: var(--color-background-primary); border: 0.5px solid var(--color-border-tertiary); border-radius: var(--border-radius-lg); padding: 1rem; position: relative; }
+.am-card.rank-1 { border: 1.5px solid #1D9E75; }
+.rank-badge { position: absolute; top: 10px; right: 10px; width: 22px; height: 22px; border-radius: 50%; font-size: 11px; font-weight: 500; display: flex; align-items: center; justify-content: center; }
+.rank-1-badge { background: #E1F5EE; color: #0F6E56; }
+.rank-2-badge, .rank-3-badge, .rank-4-badge { background: var(--color-background-secondary); color: var(--color-text-secondary); }
+.am-avatar { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 14px; font-weight: 500; margin-bottom: 8px; }
+.am-name { font-size: 15px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+.am-total { font-size: 26px; font-weight: 500; color: var(--color-text-primary); line-height: 1.1; margin-bottom: 6px; }
+.am-breakdown { display: flex; gap: 6px; flex-wrap: wrap; }
+.breakdown-pill { font-size: 11px; padding: 2px 7px; border-radius: 20px; }
+.pill-team { background: #E6F1FB; color: #185FA5; }
+.pill-guest { background: #FAEEDA; color: #854F0B; }
+.bar-section { margin-bottom: 1.5rem; }
+.bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+.bar-label { width: 70px; font-size: 13px; color: var(--color-text-secondary); text-align: right; flex-shrink: 0; }
+.bar-track { flex: 1; height: 28px; background: var(--color-background-secondary); border-radius: 6px; overflow: hidden; display: flex; }
+.bar-team { background: #378ADD; height: 100%; border-radius: 6px 0 0 6px; transition: width 0.6s ease; }
+.bar-guest { background: #EF9F27; height: 100%; transition: width 0.6s ease; }
+.bar-guest-only { border-radius: 6px; }
+.bar-last { border-radius: 0 6px 6px 0; }
+.bar-num { width: 36px; font-size: 13px; font-weight: 500; color: var(--color-text-primary); flex-shrink: 0; }
+.legend { display: flex; gap: 16px; margin-bottom: 1rem; font-size: 12px; color: var(--color-text-secondary); }
+.legend span { display: flex; align-items: center; gap: 5px; }
+.legend-dot { width: 10px; height: 10px; border-radius: 2px; }
+.chart-wrap { position: relative; width: 100%; height: 220px; margin-bottom: 1.5rem; }
+.section-label { font-size: 13px; font-weight: 500; color: var(--color-text-secondary); margin-bottom: 10px; }
+.divider { border: none; border-top: 0.5px solid var(--color-border-tertiary); margin: 1.25rem 0; }
+.custom-legend { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 8px; font-size: 12px; color: var(--color-text-secondary); }
+.custom-legend span { display: flex; align-items: center; gap: 5px; }
+.custom-legend .dot { width: 10px; height: 10px; border-radius: 2px; }
+
+/* Company table */
+.co-wrap { padding-top: 0.5rem; }
+.top-bar { display: flex; gap: 10px; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+.search-box { flex: 1; min-width: 160px; padding: 7px 12px; border: 0.5px solid var(--color-border-secondary); border-radius: var(--border-radius-md); background: var(--color-background-primary); color: var(--color-text-primary); font-size: 14px; }
+.search-box:focus { outline: none; border-color: var(--color-border-primary); }
+.am-tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+.am-tab { padding: 5px 12px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); transition: all 0.15s; white-space: nowrap; }
+.am-tab.active { font-weight: 500; color: var(--color-text-primary); }
+.am-tab[data-am="Jo"].active { background: #E1F5EE; border-color: #5DCAA5; color: #0F6E56; }
+.am-tab[data-am="Sonya"].active { background: #E6F1FB; border-color: #85B7EB; color: #185FA5; }
+.am-tab[data-am="Lise"].active { background: #FAEEDA; border-color: #FAC775; color: #854F0B; }
+.am-tab[data-am="Narinder"].active { background: #FBEAF0; border-color: #ED93B1; color: #993556; }
+.am-tab[data-am="All"].active { background: var(--color-background-secondary); border-color: var(--color-border-primary); }
+.stats-row { display: flex; gap: 10px; margin-bottom: 1rem; }
+.stat-chip { background: var(--color-background-secondary); border-radius: var(--border-radius-md); padding: 6px 12px; font-size: 12px; color: var(--color-text-secondary); }
+.stat-chip b { color: var(--color-text-primary); font-weight: 500; }
+table { width: 100%; border-collapse: collapse; font-size: 13px; }
+thead th { text-align: left; padding: 7px 10px; font-size: 11px; font-weight: 500; color: var(--color-text-secondary); border-bottom: 0.5px solid var(--color-border-tertiary); letter-spacing: 0.03em; text-transform: uppercase; }
+thead th.right { text-align: right; }
+tbody tr { border-bottom: 0.5px solid var(--color-border-tertiary); }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: var(--color-background-secondary); }
+tbody td { padding: 7px 10px; color: var(--color-text-primary); }
+tbody td.right { text-align: right; }
+.count-bar-wrap { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
+.count-bar { height: 6px; border-radius: 3px; }
+.count-num { min-width: 18px; text-align: right; font-variant-numeric: tabular-nums; }
+.am-label { font-size: 11px; padding: 2px 7px; border-radius: 12px; white-space: nowrap; }
+.label-Jo { background: #E1F5EE; color: #0F6E56; }
+.label-Sonya { background: #E6F1FB; color: #185FA5; }
+.label-Lise { background: #FAEEDA; color: #854F0B; }
+.label-Narinder { background: #FBEAF0; color: #993556; }
+.empty { padding: 2rem; text-align: center; color: var(--color-text-tertiary); font-size: 13px; }
+.section-toggle { display: flex; gap: 8px; margin-bottom: 1.25rem; }
+.section-btn { padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; border: 0.5px solid var(--color-border-secondary); background: transparent; color: var(--color-text-secondary); transition: all 0.15s; font-weight: 400; }
+.section-btn.active { background: var(--color-text-primary); color: var(--color-background-primary); border-color: var(--color-text-primary); font-weight: 500; }
+</style>
+
+<div class="lb-wrap">
+  <div class="lb-header">
+    <div class="lb-title">Ticket registrations — leaderboard</div>
+    <div class="lb-updated">PART100-Marsden excluded</div>
+  </div>
+
+  <div class="section-toggle">
+    <button class="section-btn active" onclick="showSection('leaderboard',this)">Leaderboard</button>
+    <button class="section-btn" onclick="showSection('companies',this)">Companies</button>
+  </div>
+
+  <!-- LEADERBOARD SECTION -->
+  <div id="section-leaderboard">
+    <div class="tabs">
+      <button class="tab active" onclick="setTab('all',this)">All codes</button>
+      <button class="tab" onclick="setTab('team',this)">Team codes</button>
+      <button class="tab" onclick="setTab('guest',this)">Guest codes</button>
+    </div>
+    <div class="podium" id="podium"></div>
+    <hr class="divider">
+    <div class="section-label">Breakdown — team vs guest</div>
+    <div class="legend">
+      <span><span class="legend-dot" style="background:#378ADD;"></span>Team codes</span>
+      <span><span class="legend-dot" style="background:#EF9F27;"></span>Guest codes</span>
+    </div>
+    <div class="bar-section" id="bar-section"></div>
+    <hr class="divider">
+    <div class="section-label">Weekly registrations</div>
+    <div class="custom-legend" id="chart-legend"></div>
+    <div class="chart-wrap">
+      <canvas id="weekChart" role="img" aria-label="Weekly registrations per account manager over time"></canvas>
+    </div>
+  </div>
+
+  <!-- COMPANIES SECTION -->
+  <div id="section-companies" style="display:none">
+    <div class="co-wrap">
+      <div class="top-bar">
+        <input class="search-box" type="text" placeholder="Search company…" id="search" oninput="renderCo()" aria-label="Search companies">
+        <div class="am-tabs">
+          <button class="am-tab active" data-am="All" onclick="setAM('All',this)">All AMs</button>
+          <button class="am-tab" data-am="Jo" onclick="setAM('Jo',this)">Jo</button>
+          <button class="am-tab" data-am="Sonya" onclick="setAM('Sonya',this)">Sonya</button>
+          <button class="am-tab" data-am="Lise" onclick="setAM('Lise',this)">Lise</button>
+          <button class="am-tab" data-am="Narinder" onclick="setAM('Narinder',this)">Narinder</button>
+        </div>
+      </div>
+      <div class="stats-row" id="stats-row"></div>
+      <table id="co-table" aria-label="Company registrations by account manager">
+        <thead><tr><th style="width:44%">Company</th><th>AM</th><th class="right" style="width:36%">Registrations</th></tr></thead>
+        <tbody id="co-tbody"></tbody>
+      </table>
+      <div class="empty" id="co-empty" style="display:none">No companies match</div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const amColors = { Jo:'#1D9E75', Sonya:'#378ADD', Lise:'#EF9F27', Narinder:'#D4537E' };
+const avatarColors = {
+  Jo:       { bg: '#E1F5EE', text: '#0F6E56' },
+  Sonya:    { bg: '#E6F1FB', text: '#185FA5' },
+  Lise:     { bg: '#FAEEDA', text: '#854F0B' },
+  Narinder: { bg: '#FBEAF0', text: '#993556' }
+};
+
+const amData = {
+  Jo:       { team: 98,  guest: 83,  total: 181 },
+  Lise:     { team: 43,  guest: 32,  total: 75  },
+  Sonya:    { team: 68,  guest: 15,  total: 83  },
+  Narinder: { team: 34,  guest: 5,   total: 39  }
+};
+
+const weeklyData = {
+  weeks: ['Feb 16','Mar 9','Mar 16','Mar 23','Mar 30','Apr 6','Apr 13','Apr 20','Apr 27','May 4','May 11','May 18'],
+  Jo:       [3,1,5,3,4,7,6,14,9,25,79,25],
+  Sonya:    [0,4,5,6,2,3,3,4,7,9,36,4],
+  Lise:     [0,1,0,1,7,0,12,5,9,11,24,5],
+  Narinder: [0,3,0,0,0,0,1,1,6,13,15,0]
+};
+
+const coRaw = {"Jo":[{"name":"Luminance","count":9},{"name":"Herbert Smith Freehills Kramer LLP","count":9},{"name":"Summize","count":6},{"name":"Draftwise","count":6},{"name":"KPMG Law","count":5},{"name":"Laurel.ai","count":5},{"name":"Leah","count":4},{"name":"IPC Systems","count":4},{"name":"Airia","count":4},{"name":"BP","count":4},{"name":"Atlas by ClearPeople","count":3},{"name":"AlphaSense","count":3},{"name":"Jones Day","count":3},{"name":"LegalDPT.com","count":3},{"name":"Emma Legal","count":3},{"name":"Maples Group","count":3},{"name":"Software Mind","count":3},{"name":"PERSUIT","count":3},{"name":"Watson Farley & Williams LLP","count":3},{"name":"sa.global","count":3},{"name":"Akin Gump","count":2},{"name":"BAHR","count":2},{"name":"Bevan Brittan","count":2},{"name":"Array","count":2},{"name":"CMS Cameron McKenna","count":2},{"name":"CMS","count":2},{"name":"ClearScore","count":2},{"name":"Intellek","count":2},{"name":"PSA Solutions","count":2},{"name":"Lawfront Group","count":2},{"name":"Opus 2","count":2},{"name":"Herbert Smith Freehills Kramer","count":2},{"name":"Farrer & Co","count":2},{"name":"PONS","count":2},{"name":"Venner Shipley LLP","count":2},{"name":"Zoho Corporation","count":2},{"name":"PointOne","count":2},{"name":"SpotDraft","count":2},{"name":"Everlaw","count":2},{"name":"Littlefish","count":2},{"name":"Lawaily","count":2},{"name":"DAC Beachcroft","count":1},{"name":"De Gaulle Fleurance","count":1},{"name":"DLA Piper","count":1},{"name":"Bird & Bird","count":1},{"name":"A&O Shearman","count":1},{"name":"3Kites Consulting","count":1},{"name":"Addleshaw Goddard","count":1},{"name":"Clio","count":1},{"name":"Clifford Chance","count":1},{"name":"Clarilis","count":1},{"name":"Cicero","count":1},{"name":"Boult","count":1},{"name":"Carton & Co","count":1},{"name":"Burness Paull","count":1},{"name":"Bryan Cave Leighton Paisner LLP","count":1},{"name":"American Express","count":1},{"name":"Greenberg Traurig LLP","count":1},{"name":"Howard Kennedy","count":1},{"name":"Liberty Blume","count":1},{"name":"Kingsley Napley LLP","count":1},{"name":"JPMorgan Chase","count":1},{"name":"Keltie LLP","count":1},{"name":"Hewlett Packard Enterprise","count":1},{"name":"Efficio Consulting","count":1},{"name":"Foot Antsey","count":1},{"name":"Devonshires","count":1},{"name":"EY","count":1},{"name":"FromCounsel","count":1},{"name":"HG Law","count":1},{"name":"Netweb Technologies India","count":1},{"name":"Mayer Brown","count":1},{"name":"Slater and Gordon","count":1},{"name":"Ramsdens Solicitors","count":1},{"name":"Payments Lab","count":1},{"name":"Perk","count":1},{"name":"Moore Barlow","count":1},{"name":"Mewburn Ellis","count":1},{"name":"TLT","count":1},{"name":"Stone King LLP","count":1},{"name":"Trowers and Hamlins","count":1},{"name":"Walker Morris","count":1},{"name":"Warsaw Bar Association","count":1},{"name":"Wemble","count":1}],"Lise":[{"name":"Consilio","count":7},{"name":"LexisNexis","count":6},{"name":"PwC","count":6},{"name":"JUNU.IO","count":4},{"name":"Avanade","count":4},{"name":"Bank of America","count":4},{"name":"Kuberno","count":4},{"name":"PwC UK","count":3},{"name":"Mazanti-Andersen","count":2},{"name":"Norton Rose Fulbright","count":2},{"name":"easyJet","count":2},{"name":"Bruun & Hjejle","count":2},{"name":"PwC India","count":2},{"name":"Bundledocs","count":2},{"name":"BT","count":1},{"name":"Advai","count":1},{"name":"Apple","count":1},{"name":"Coca-Cola Europacific Partners","count":1},{"name":"CPPIB","count":1},{"name":"Barclays","count":1},{"name":"Blackstone","count":1},{"name":"Lawyers On Demand","count":1},{"name":"Kingsley Napley","count":1},{"name":"Gowling WLG (UK)","count":1},{"name":"Intapp","count":1},{"name":"CMS","count":1},{"name":"Mourant","count":1},{"name":"PwC Canada","count":1},{"name":"Penningtons Manches Cooper","count":1},{"name":"Selmer","count":1},{"name":"Roche","count":1},{"name":"Simpson Thacher & Bartlett","count":1},{"name":"Three Crowns","count":1},{"name":"UBS","count":1},{"name":"Willkie Farr & Gallagher","count":1}],"Sonya":[{"name":"HaystackID","count":6},{"name":"Jigsaw","count":4},{"name":"Affine","count":3},{"name":"DeepJudge","count":3},{"name":"Cleardox","count":3},{"name":"Pandektes","count":3},{"name":"Newcode.ai","count":3},{"name":"Iron Carrot","count":3},{"name":"notarity","count":3},{"name":"A&O Shearman","count":3},{"name":"FileOps","count":2},{"name":"Factor Law","count":2},{"name":"Cognia Law","count":2},{"name":"Lupl","count":2},{"name":"TrialView","count":2},{"name":"Walkers (Europe)","count":2},{"name":"Van Olmen & Wynant","count":2},{"name":"Phaselaw","count":2},{"name":"Lexum","count":2},{"name":"Legatics","count":2},{"name":"Infodash","count":2},{"name":"K3 Advisory Group","count":2},{"name":"Philips Dictation","count":2},{"name":"JUNE GmbH","count":2},{"name":"Haystack ID","count":1},{"name":"Autologyx","count":1},{"name":"Eversheds Sutherland","count":1},{"name":"Dazychain","count":1},{"name":"Babel Legal / Legaltech Hub","count":1},{"name":"Lewis Silkin","count":1},{"name":"Legaltech Hub","count":1},{"name":"Keystone Law","count":1},{"name":"JE Consulting","count":1},{"name":"HortenDahl Advokatpartnerselskab","count":1},{"name":"Hill Dickinson","count":1},{"name":"Herbert Smith Freehills Kramer LLP","count":1},{"name":"Pinsent Masons LLP","count":1},{"name":"The Honourable Society of Lincoln\u2019s Inn","count":1},{"name":"TRIALVIEW LIMITED","count":1},{"name":"Quantuma","count":1},{"name":"Twin-1 AI","count":1},{"name":"Voice Technologies","count":1},{"name":"Wolters Kluwer","count":1},{"name":"Wolters Kluwer Legal & Regulatory","count":1},{"name":"Wolters Kluwer Legal & Regulatory US","count":1}],"Narinder":[{"name":"Intelligent Legal Solutions","count":6},{"name":"TCDI","count":5},{"name":"Avvoka","count":3},{"name":"StructureFlow","count":3},{"name":"HYCU","count":3},{"name":"V7","count":2},{"name":"Codified Strategy Limited","count":2},{"name":"Leap Enterprise","count":2},{"name":"Stephenson Harwood LLP","count":2},{"name":"Xapien","count":2},{"name":"HOTSHOT INC","count":1},{"name":"Panoram","count":1},{"name":"Oro","count":1},{"name":"Nexa Law","count":1},{"name":"LexHub","count":1},{"name":"LawVu","count":1},{"name":"SingleCase","count":1},{"name":"Peters & Peters","count":1},{"name":"STB","count":1}]};
+
+let allCoRows = [];
+Object.entries(coRaw).forEach(([am, companies]) => {
+  companies.forEach(c => allCoRows.push({ am, name: c.name, count: c.count }));
+});
+allCoRows.sort((a,b) => b.count - a.count);
+const maxCoCount = Math.max(...allCoRows.map(r => r.count));
+
+let currentTab = 'all';
+let currentAM = 'All';
+
+function showSection(sec, el) {
+  document.getElementById('section-leaderboard').style.display = sec === 'leaderboard' ? '' : 'none';
+  document.getElementById('section-companies').style.display = sec === 'companies' ? '' : 'none';
+  document.querySelectorAll('.section-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  if (sec === 'companies') renderCo();
+}
+
+function getVal(name, tab) {
+  if (tab === 'all') return amData[name].total;
+  if (tab === 'team') return amData[name].team;
+  return amData[name].guest;
+}
+
+function getRanked(tab) {
+  return Object.keys(amData).sort((a,b) => getVal(b,tab) - getVal(a,tab));
+}
+
+function renderPodium(tab) {
+  const ranked = getRanked(tab);
+  document.getElementById('podium').innerHTML = ranked.map((name, i) => {
+    const val = getVal(name, tab);
+    const initials = name === 'Narinder' ? 'NA' : name.slice(0,2).toUpperCase();
+    const ac = avatarColors[name];
+    return `<div class="am-card ${i===0?'rank-1':''}">
+      <div class="rank-badge rank-${i+1}-badge">${i+1}</div>
+      <div class="am-avatar" style="background:${ac.bg};color:${ac.text}">${initials}</div>
+      <div class="am-name">${name}</div>
+      <div class="am-total">${val}</div>
+      <div class="am-breakdown">
+        <span class="breakdown-pill pill-team">${amData[name].team} team</span>
+        <span class="breakdown-pill pill-guest">${amData[name].guest} guest</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderBars(tab) {
+  const ranked = getRanked(tab);
+  const maxTotal = Math.max(...Object.keys(amData).map(n => amData[n].team + amData[n].guest));
+  document.getElementById('bar-section').innerHTML = ranked.map(name => {
+    const teamPct = (amData[name].team / maxTotal * 100).toFixed(1);
+    const guestPct = (amData[name].guest / maxTotal * 100).toFixed(1);
+    const hasTeam = amData[name].team > 0;
+    const hasGuest = amData[name].guest > 0;
+    return `<div class="bar-row">
+      <div class="bar-label">${name}</div>
+      <div class="bar-track">
+        ${hasTeam ? `<div class="bar-team ${!hasGuest?'bar-last':''}" style="width:${teamPct}%"></div>` : ''}
+        ${hasGuest ? `<div class="bar-guest ${hasTeam?'bar-last':'bar-guest-only'}" style="width:${guestPct}%"></div>` : ''}
+      </div>
+      <div class="bar-num">${amData[name].total}</div>
+    </div>`;
+  }).join('');
+}
+
+function setTab(tab, el) {
+  currentTab = tab;
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderPodium(tab);
+  renderBars(tab);
+}
+
+function setAM(am, el) {
+  currentAM = am;
+  document.querySelectorAll('.am-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  renderCo();
+}
+
+function renderCo() {
+  const q = document.getElementById('search').value.toLowerCase().trim();
+  let rows = allCoRows;
+  if (currentAM !== 'All') rows = rows.filter(r => r.am === currentAM);
+  if (q) rows = rows.filter(r => r.name.toLowerCase().includes(q));
+  const total = rows.reduce((s,r) => s+r.count, 0);
+  document.getElementById('stats-row').innerHTML = `<div class="stat-chip"><b>${rows.length}</b> companies</div><div class="stat-chip"><b>${total}</b> total registrations</div>`;
+  const empty = document.getElementById('co-empty');
+  const tbody = document.getElementById('co-tbody');
+  if (!rows.length) { tbody.innerHTML=''; empty.style.display='block'; return; }
+  empty.style.display='none';
+  tbody.innerHTML = rows.map(r => {
+    const barW = Math.round((r.count / maxCoCount) * 80);
+    return `<tr>
+      <td>${r.name}</td>
+      <td>${currentAM==='All' ? `<span class="am-label label-${r.am}">${r.am}</span>` : ''}</td>
+      <td class="right"><div class="count-bar-wrap"><div class="count-bar" style="width:${barW}px;background:${amColors[r.am]}44;border:0.5px solid ${amColors[r.am]}88;"></div><span class="count-num">${r.count}</span></div></td>
+    </tr>`;
+  }).join('');
+}
+
+renderPodium('all');
+renderBars('all');
+
+const lineColors = { Jo:'#1D9E75', Sonya:'#378ADD', Lise:'#EF9F27', Narinder:'#D4537E' };
+const legend = document.getElementById('chart-legend');
+legend.innerHTML = Object.keys(lineColors).map(n => `<span><span class="dot" style="background:${lineColors[n]};width:10px;height:10px;border-radius:2px;display:inline-block;"></span>${n}</span>`).join('');
+
+const ctx = document.getElementById('weekChart').getContext('2d');
+new Chart(ctx, {
+  type: 'line',
+  data: {
+    labels: weeklyData.weeks,
+    datasets: ['Jo','Sonya','Lise','Narinder'].map(name => ({
+      label: name,
+      data: weeklyData[name],
+      borderColor: lineColors[name],
+      backgroundColor: lineColors[name]+'22',
+      borderWidth: 2,
+      pointRadius: 3,
+      tension: 0.3,
+      fill: false
+    }))
+  },
+  options: {
+    responsive: true,
+    maintainAspectRatio: false,
+    plugins: { legend: { display: false }, tooltip: { mode: 'index', intersect: false } },
+    scales: {
+      x: { grid: { color:'rgba(128,128,128,0.12)' }, ticks: { font:{size:11}, maxRotation:45, autoSkip:false } },
+      y: { grid: { color:'rgba(128,128,128,0.12)' }, ticks: { font:{size:11} }, beginAtZero:true }
+    }
+  }
+});
+</script>
